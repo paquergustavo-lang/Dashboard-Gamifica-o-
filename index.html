@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🏆 Time Comercial</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080818;--bg2:#0d0d1f;--bg3:#12122a;
+  --glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.12);
+  --violet:#7c3aed;--violet-l:#a78bfa;--violet-d:#5b21b6;
+  --gold:#f59e0b;--gold-l:#fcd34d;
+  --green:#10b981;--green-l:#6ee7b7;
+  --blue:#3b82f6;--blue-l:#93c5fd;
+  --red:#ef4444;--red-l:#fca5a5;
+  --text:#f1f5f9;--muted:#94a3b8;--muted2:#64748b;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* BG orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;opacity:.5}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,58,237,.25),transparent 70%);top:-150px;left:-150px}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(245,158,11,.15),transparent 70%);bottom:-100px;right:-100px}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(16,185,129,.1),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* Header */
+.header{position:sticky;top:0;z-index:50;background:rgba(8,8,24,.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--violet-l));display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 24px rgba(124,58,237,.5),0 0 60px rgba(124,58,237,.2)}
+.brand-title{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.header-date{font-size:12px;color:var(--muted2);text-align:right}
+
+/* Nav */
+.nav{position:sticky;top:64px;z-index:40;background:rgba(8,8,24,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{padding:15px 18px;border:none;background:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:6px}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.active{color:var(--violet-l);border-bottom-color:var(--violet-l)}
+.nav-btn.lider-btn{margin-left:auto;color:var(--gold)}
+
+/* Main */
+.main{max-width:1100px;margin:0 auto;padding:24px;position:relative;z-index:1}
+
+/* Admin banner */
+.admin-banner{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(245,158,11,.04));border:1px solid rgba(245,158,11,.25);border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;backdrop-filter:blur(10px)}
+.admin-banner-left{font-size:13px;font-weight:700;color:var(--gold-l)}
+.admin-banner-right{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Stat cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{border-radius:16px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--border2);background:var(--glass);backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s;cursor:default}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.stat-card .sc-icon{font-size:30px;margin-bottom:10px;display:block}
+.stat-card .sc-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.stat-card .sc-value{font-size:26px;font-weight:800;line-height:1}
+.stat-card .sc-sub{font-size:12px;color:var(--muted);margin-top:6px}
+.sc-glow{position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;filter:blur(40px);opacity:.4}
+.sc-v .sc-glow{background:var(--violet)}.sc-v .sc-value{background:linear-gradient(135deg,var(--violet-l),#c4b5fd);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sc-g .sc-glow{background:var(--green)}.sc-g .sc-value{color:var(--green-l)}
+.sc-b .sc-glow{background:var(--blue)}.sc-b .sc-value{color:var(--blue-l)}
+.sc-a .sc-glow{background:var(--gold)}.sc-a .sc-value{color:var(--gold-l)}
+
+/* Panel */
+.panel{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:22px;backdrop-filter:blur(10px);margin-bottom:20px}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.panel-header h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+
+/* PODIUM */
+.podium-wrap{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:10px 0 0;margin-bottom:16px}
+.pod-slot{display:flex;flex-direction:column;align-items:center}
+.pod-avatar-wrap{position:relative;margin-bottom:10px}
+.pod-avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;position:relative;z-index:1}
+.pod-ring{position:absolute;inset:-4px;border-radius:50%;opacity:.8}
+.pod-medal{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:16px;z-index:2}
+.pod-name{font-size:12px;font-weight:700;text-align:center;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}
+.pod-score{font-size:11px;color:var(--muted);margin-bottom:8px}
+.pod-prem{font-size:12px;font-weight:700;color:var(--green-l);margin-bottom:8px}
+.pod-base{border-radius:10px 10px 0 0;width:88px;display:flex;align-items:center;justify-content:center}
+/* 1st */
+.pod-1 .pod-avatar{width:72px;height:72px;font-size:22px}
+.pod-1 .pod-ring{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);box-shadow:0 0 20px rgba(245,158,11,.6)}
+.pod-1 .pod-base{height:64px;background:linear-gradient(180deg,rgba(245,158,11,.25),rgba(245,158,11,.06))}
+/* 2nd */
+.pod-2 .pod-avatar{width:60px;height:60px;font-size:18px}
+.pod-2 .pod-ring{background:linear-gradient(135deg,#cbd5e1,#94a3b8,#64748b);box-shadow:0 0 16px rgba(148,163,184,.4)}
+.pod-2 .pod-base{height:46px;background:linear-gradient(180deg,rgba(148,163,184,.15),rgba(148,163,184,.04))}
+/* 3rd */
+.pod-3 .pod-avatar{width:54px;height:54px;font-size:16px}
+.pod-3 .pod-ring{background:linear-gradient(135deg,#fed7aa,#fb923c,#ea580c);box-shadow:0 0 14px rgba(251,146,60,.4)}
+.pod-3 .pod-base{height:34px;background:linear-gradient(180deg,rgba(251,146,60,.15),rgba(251,146,60,.04))}
+
+/* Tables */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:9px 12px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+td{padding:12px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+
+/* Avatar */
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0}
+.nc{display:flex;align-items:center;gap:10px}
+
+/* Rank badge */
+.rb{width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.rb1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#7c2d12}
+.rb2{background:linear-gradient(135deg,#cbd5e1,#94a3b8);color:#0f172a}
+.rb3{background:linear-gradient(135deg,#fed7aa,#fb923c);color:#fff}
+.rbn{background:rgba(255,255,255,.07);color:var(--muted)}
+
+/* Level chip */
+.lv-chip{padding:3px 10px;border-radius:99px;font-size:11px;font-weight:700}
+
+/* Progress */
+.prog-wrap{background:rgba(255,255,255,.06);border-radius:99px;height:6px;min-width:80px;overflow:hidden}
+.prog-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--violet-l));transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+/* Chip */
+.chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600}
+.chip-b{background:rgba(59,130,246,.15);color:#93c5fd}
+.chip-g{background:rgba(16,185,129,.15);color:#6ee7b7}
+.chip-a{background:rgba(245,158,11,.15);color:#fcd34d}
+
+/* Behaviors */
+.beh-item{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:rgba(255,255,255,.03);border-radius:9px;margin-bottom:6px;font-size:13px;border:1px solid var(--border);transition:background .15s,border-color .15s}
+.beh-item:hover{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.2)}
+.beh-pts{font-weight:700;color:var(--gold-l)}
+
+/* Level cards */
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lv-card{padding:16px;border-radius:12px;text-align:center;border:1px solid var(--border);background:var(--glass);transition:transform .2s,box-shadow .2s}
+.lv-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lv-num{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.lv-name{font-size:15px;font-weight:800;margin-bottom:4px}
+.lv-req{font-size:11px;color:var(--muted)}
+
+/* Badge cards */
+.bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bdg-card{padding:16px 12px;border-radius:12px;text-align:center;border:1px solid var(--border);background:var(--glass);transition:all .2s;cursor:default}
+.bdg-card:hover{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.3);transform:translateY(-3px);box-shadow:0 10px 30px rgba(124,58,237,.2)}
+.bdg-icon{font-size:32px;margin-bottom:8px;display:block}
+.bdg-name{font-size:12px;font-weight:700;margin-bottom:4px}
+.bdg-desc{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* Modals */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--bg3);border:1px solid var(--border2);border-radius:18px;padding:28px;width:100%;max-width:490px;max-height:90vh;overflow-y:auto}
+.modal h2{font-size:17px;font-weight:800;margin-bottom:20px}
+
+/* Forms */
+.fg{margin-bottom:13px}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.fg input,.fg select{width:100%;padding:10px 13px;background:rgba(255,255,255,.06);border:1.5px solid var(--border2);border-radius:9px;font-size:13px;color:var(--text);outline:none;transition:border-color .15s}
+.fg input:focus,.fg select:focus{border-color:var(--violet-l);background:rgba(124,58,237,.08)}
+.fg select option{background:#12122a;color:var(--text)}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fs{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:10px 0 6px;border-top:1px solid var(--border);margin-top:6px}
+.fs:first-of-type{border-top:none;padding-top:0}
+
+/* Buttons */
+.btn{padding:9px 18px;border-radius:9px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-v{background:linear-gradient(135deg,var(--violet-d),var(--violet));color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.35)}
+.btn-v:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
+.btn-a{background:linear-gradient(135deg,#d97706,var(--gold));color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.35)}
+.btn-a:hover{opacity:.9;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.btn-danger{background:rgba(239,68,68,.12);color:var(--red-l);border:1px solid rgba(239,68,68,.2)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+/* Tabs */
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;background:linear-gradient(135deg,var(--violet-d),var(--violet-l));color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;z-index:300;opacity:0;transition:opacity .25s,transform .25s;transform:translateY(12px);pointer-events:none;box-shadow:0 10px 30px rgba(124,58,237,.5)}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Values */
+.val-big{font-size:14px;font-weight:700}
+.val-money{color:var(--green-l);font-weight:700}
+.val-pen{color:var(--red-l);font-weight:700}
+
+/* Empty state */
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty .e-ico{font-size:40px;margin-bottom:12px;opacity:.5}
+.empty p{font-size:14px}
+
+/* Divider */
+.section-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+
+/* 2-col grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+
+/* Highlight card */
+.highlight-card{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(167,139,250,.1));border:1px solid rgba(124,58,237,.3);border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:20px;position:relative;overflow:hidden}
+.highlight-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(124,58,237,.4),transparent);border-radius:50%;filter:blur(30px)}
+.hc-icon{font-size:48px;flex-shrink:0}
+.hc-label{font-size:11px;font-weight:600;color:var(--violet-l);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.hc-name{font-size:22px;font-weight:800;margin-bottom:4px}
+.hc-sub{font-size:13px;color:var(--muted)}
+
+/* Month select */
+.mon-sel{padding:7px 12px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);cursor:pointer}
+.mon-sel option{background:#12122a}
+
+/* Loading overlay */
+#loading-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .4s}
+#loading-overlay.hidden{opacity:0;pointer-events:none}
+.spinner{width:48px;height:48px;border:3px solid rgba(124,58,237,.2);border-top-color:var(--violet-l);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:var(--muted);letter-spacing:.04em}
+
+/* Status dot */
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:background .4s}
+.status-dot.online{background:#10b981;box-shadow:0 0 6px #10b981}
+.status-dot.offline{background:#f59e0b;box-shadow:0 0 6px #f59e0b}
+.status-dot.error{background:#ef4444;box-shadow:0 0 6px #ef4444}
+.status-wrap{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted2)}
+
+/* Responsive */
+@media(max-width:640px){
+  .main{padding:14px}
+  .fr,.fr3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .podium-wrap{gap:4px}
+  .pod-1 .pod-avatar{width:60px;height:60px;font-size:18px}
+  td,th{padding:8px;font-size:12px}
+  .highlight-card{flex-direction:column;text-align:center}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){
+  .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Carregando dados...</div>
+</div>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-icon">🏆</div>
+    <div>
+      <div class="brand-title">Time Comercial</div>
+      <div class="brand-sub">Sistema de Gamificação</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="status-wrap">
+      <div class="status-dot offline" id="status-dot"></div>
+      <span id="status-txt">Local</span>
+    </div>
+    <div class="header-date" id="header-date"></div>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('dashboard')">📊 Dashboard</button>
+  <button class="nav-btn" onclick="showTab('closers')">🎯 Closers</button>
+  <button class="nav-btn" onclick="showTab('sdrs')">📞 SDRs</button>
+  <button class="nav-btn" onclick="showTab('cultura')">⭐ Cultura</button>
+  <button class="nav-btn lider-btn" id="lider-btn" onclick="adminAction()">🔐 Líder</button>
+</nav>
+
+<div class="main">
+  <!-- Admin Banner -->
+  <div class="admin-banner" id="admin-banner" style="display:none">
+    <div class="admin-banner-left">✅ Modo Líder ativo — registre os dados do dia</div>
+    <div class="admin-banner-right">
+      <button class="btn btn-a btn-sm" onclick="openModal('modal-closer')">+ Closer</button>
+      <button class="btn btn-v btn-sm" onclick="openModal('modal-sdr')">+ SDR</button>
+      <button class="btn btn-ghost btn-sm" onclick="openModal('modal-pc')">⭐ + Cultura</button>
+      <button class="btn btn-ghost btn-sm" onclick="openModal('modal-team')">👥 Time</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportData()">📥 Backup</button>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div id="dash-star"></div>
+    <div class="cards" id="dash-cards"></div>
+    <div class="g2">
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-header"><h2>🎯 Top Closers</h2></div>
+        <div id="dash-closers"></div>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-header"><h2>📞 Top SDRs</h2></div>
+        <div id="dash-sdrs"></div>
+      </div>
+    </div>
+    <div style="margin-top:16px" class="panel">
+      <div class="panel-header"><h2>⭐ Ranking Pontos de Cultura</h2></div>
+      <div id="dash-pc"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2>📅 Feed de Atividades</h2></div>
+      <div id="dash-feed"></div>
+    </div>
+  </div>
+
+  <!-- CLOSERS -->
+  <div class="tab-content" id="tab-closers">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>🎯 Ranking Closers</h2>
+        <select class="mon-sel" id="closer-month" onchange="renderClosers()"></select>
+      </div>
+      <div id="closers-podium"></div>
+      <div id="closers-table"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2>📋 Histórico de Lançamentos</h2></div>
+      <div id="closers-hist"></div>
+    </div>
+  </div>
+
+  <!-- SDRS -->
+  <div class="tab-content" id="tab-sdrs">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>📞 Ranking SDRs</h2>
+        <select class="mon-sel" id="sdr-month" onchange="renderSDRs()"></select>
+      </div>
+      <div id="sdrs-podium"></div>
+      <div id="sdrs-table"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2>📋 Histórico de Lançamentos</h2></div>
+      <div id="sdrs-hist"></div>
+    </div>
+  </div>
+
+  <!-- CULTURA -->
+  <div class="tab-content" id="tab-cultura">
+    <div class="panel">
+      <div class="panel-header"><h2>⭐ Ranking Pontos de Cultura</h2></div>
+      <div id="pc-rank"></div>
+    </div>
+    <div class="g2">
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-header"><h2>🏅 Progressão de Níveis</h2></div>
+        <div class="lv-grid">
+          <div class="lv-card" style="border-color:rgba(100,116,139,.3)"><div class="lv-num">Nível 1</div><div class="lv-name" style="color:#94a3b8">Recruta</div><div class="lv-req">0 PC</div></div>
+          <div class="lv-card" style="border-color:rgba(16,185,129,.3)"><div class="lv-num">Nível 2</div><div class="lv-name" style="color:#6ee7b7">Prospector</div><div class="lv-req">500 PC</div></div>
+          <div class="lv-card" style="border-color:rgba(59,130,246,.3)"><div class="lv-num">Nível 3</div><div class="lv-name" style="color:#93c5fd">Closer</div><div class="lv-req">1.500 PC</div></div>
+          <div class="lv-card" style="border-color:rgba(124,58,237,.3)"><div class="lv-num">Nível 4</div><div class="lv-name" style="color:#a78bfa">Influenciador</div><div class="lv-req">3.000 PC</div></div>
+          <div class="lv-card" style="border-color:rgba(251,146,60,.3)"><div class="lv-num">Nível 5</div><div class="lv-name" style="color:#fdba74">Referência</div><div class="lv-req">6.000 PC</div></div>
+          <div class="lv-card" style="border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)"><div class="lv-num">Nível 6</div><div class="lv-name" style="color:#fcd34d">🏆 Lenda</div><div class="lv-req">10.000 PC</div></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-header"><h2>🎖️ Badges Disponíveis</h2></div>
+        <div class="bdg-grid">
+          <div class="bdg-card"><span class="bdg-icon">🔥</span><div class="bdg-name">Em Chamas</div><div class="bdg-desc">Meta 3 meses seguidos</div></div>
+          <div class="bdg-card"><span class="bdg-icon">🤝</span><div class="bdg-name">Guardião</div><div class="bdg-desc">Onboarding de 2+ pessoas</div></div>
+          <div class="bdg-card"><span class="bdg-icon">💡</span><div class="bdg-name">Faísca</div><div class="bdg-desc">3+ sugestões aprovadas</div></div>
+          <div class="bdg-card"><span class="bdg-icon">🎯</span><div class="bdg-name">Francoatirador</div><div class="bdg-desc">Maior conversão do tri</div></div>
+          <div class="bdg-card"><span class="bdg-icon">📚</span><div class="bdg-name">Aprendiz</div><div class="bdg-desc">10 treinamentos feitos</div></div>
+          <div class="bdg-card"><span class="bdg-icon">🏆</span><div class="bdg-name">MVP</div><div class="bdg-desc">Maior PC do semestre</div></div>
+          <div class="bdg-card"><span class="bdg-icon">🦸</span><div class="bdg-name">Herói</div><div class="bdg-desc">Cobriu colega 5+ vezes</div></div>
+          <div class="bdg-card"><span class="bdg-icon">⚡</span><div class="bdg-name">Acelerador</div><div class="bdg-desc">Ciclo + curto do mês</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2>📋 Histórico de PC</h2></div>
+      <div id="pc-hist"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><h2>📖 Como Ganhar Pontos de Cultura</h2></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div>
+          <div class="section-title" style="margin-bottom:12px">🤝 Cultura & Engajamento</div>
+          <div class="beh-item"><span>Reconhecimento público a colega</span><span class="beh-pts">+10 PC</span></div>
+          <div class="beh-item"><span>Compartilhou aprendizado</span><span class="beh-pts">+15 PC</span></div>
+          <div class="beh-item"><span>Feedback construtivo</span><span class="beh-pts">+15 PC</span></div>
+          <div class="beh-item"><span>Treinamento concluído</span><span class="beh-pts">+20 PC</span></div>
+          <div class="beh-item"><span>100% reuniões sem atraso</span><span class="beh-pts">+25 PC</span></div>
+          <div class="beh-item"><span>Onboarding de colaborador</span><span class="beh-pts">+50 PC</span></div>
+        </div>
+        <div>
+          <div class="section-title" style="margin-bottom:12px">🚀 Comercial & Iniciativa</div>
+          <div class="beh-item"><span>Bateu meta do mês</span><span class="beh-pts">+30 PC</span></div>
+          <div class="beh-item"><span>Superou meta em +20%</span><span class="beh-pts">+60 PC</span></div>
+          <div class="beh-item"><span>Menor taxa de churn</span><span class="beh-pts">+40 PC</span></div>
+          <div class="beh-item"><span>Melhor taxa de fechamento</span><span class="beh-pts">+30 PC</span></div>
+          <div class="beh-item"><span>Sugeriu melhoria aprovada</span><span class="beh-pts">+50 PC</span></div>
+          <div class="beh-item"><span>Resolveu problema sem escalar</span><span class="beh-pts">+20 PC</span></div>
+          <div class="beh-item"><span>Cobriu colega em ausência</span><span class="beh-pts">+25 PC</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Senha -->
+<div class="overlay" id="modal-password">
+  <div class="modal" style="max-width:340px">
+    <h2>🔐 Acesso Líder</h2>
+    <div class="fg"><label>Senha</label><input type="password" id="pw" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')checkPW()"/></div>
+    <div id="pw-err" style="color:var(--red-l);font-size:12px;display:none;margin-bottom:8px">Senha incorreta. Tente novamente.</div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('modal-password')">Cancelar</button>
+      <button class="btn btn-v" onclick="checkPW()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Closer -->
+<div class="overlay" id="modal-closer">
+  <div class="modal">
+    <h2>🎯 Lançar Entrada — Closer</h2>
+    <div class="fr">
+      <div class="fg"><label>Data</label><input type="date" id="c-date"/></div>
+      <div class="fg"><label>Closer</label><select id="c-who"></select></div>
+    </div>
+    <div class="fs">Produtos Vendidos</div>
+    <div class="fr3">
+      <div class="fg"><label>Purificadores</label><input type="number" id="c-purif" min="0" value="0"/></div>
+      <div class="fg"><label>Assinaturas</label><input type="number" id="c-assin" min="0" value="0"/></div>
+      <div class="fg"><label>Refrigerados</label><input type="number" id="c-refrig" min="0" value="0"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Serviços</label><input type="number" id="c-serv" min="0" value="0"/></div>
+      <div class="fg"><label>Falhas Disc.</label><input type="number" id="c-falhas" min="0" value="0"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Aval. &lt;9</label><input type="number" id="c-aval9" min="0" value="0"/></div>
+      <div class="fg"><label>Pontuação</label><input type="number" id="c-pont" min="0" value="0"/></div>
+    </div>
+    <div class="fs">Premiação (R$)</div>
+    <div class="fr">
+      <div class="fg"><label>Prem. Bruta</label><input type="number" id="c-bruta" min="0" step="0.01" value="0"/></div>
+      <div class="fg"><label>Pen. Disc.</label><input type="number" id="c-pd" min="0" step="0.01" value="0"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Pen. Sat.</label><input type="number" id="c-ps" min="0" step="0.01" value="0"/></div>
+      <div class="fg"><label>Prem. Final</label><input type="number" id="c-final" min="0" step="0.01" value="0"/></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('modal-closer')">Cancelar</button>
+      <button class="btn btn-a" onclick="saveCloser()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SDR -->
+<div class="overlay" id="modal-sdr">
+  <div class="modal">
+    <h2>📞 Lançar Entrada — SDR</h2>
+    <div class="fr">
+      <div class="fg"><label>Data</label><input type="date" id="s-date"/></div>
+      <div class="fg"><label>SDR</label><select id="s-who"></select></div>
+    </div>
+    <div class="fs">Atividade</div>
+    <div class="fr3">
+      <div class="fg"><label>Leads Qualif.</label><input type="number" id="s-leads" min="0" value="0"/></div>
+      <div class="fg"><label>Test Drink</label><input type="number" id="s-td" min="0" value="0"/></div>
+      <div class="fg"><label>Serv./Refil</label><input type="number" id="s-sr" min="0" value="0"/></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Falhas Disc.</label><input type="number" id="s-falhas" min="0" value="0"/></div>
+      <div class="fg"><label>Aval. &lt;9</label><input type="number" id="s-aval9" min="0" value="0"/></div>
+    </div>
+    <div class="fs">Pontuação & Premiação</div>
+    <div class="fr">
+      <div class="fg"><label>Pont. Bruta</label><input type="number" id="s-pb" min="0" value="0"/></div>
+      <div class="fg"><label>Pont. Total</label><input type="number" id="s-pt" min="0" value="0"/></div>
+    </div>
+    <div class="fr3">
+      <div class="fg"><label>Pen. Disc. R$</label><input type="number" id="s-pd" min="0" step="0.01" value="0"/></div>
+      <div class="fg"><label>Pen. Sat. R$</label><input type="number" id="s-ps" min="0" step="0.01" value="0"/></div>
+      <div class="fg"><label>Prem. Final R$</label><input type="number" id="s-final" min="0" step="0.01" value="0"/></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('modal-sdr')">Cancelar</button>
+      <button class="btn btn-v" onclick="saveSDR()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PC -->
+<div class="overlay" id="modal-pc">
+  <div class="modal">
+    <h2>⭐ Lançar Ponto de Cultura</h2>
+    <div class="fr">
+      <div class="fg"><label>Data</label><input type="date" id="pc-date"/></div>
+      <div class="fg"><label>Colaborador</label><select id="pc-who"></select></div>
+    </div>
+    <div class="fg">
+      <label>Comportamento</label>
+      <select id="pc-beh" onchange="autoPC()">
+        <option value="">Selecione...</option>
+        <optgroup label="🤝 Cultura">
+          <option value="10|Reconhecimento público a colega">Reconhecimento público (+10 PC)</option>
+          <option value="15|Compartilhou aprendizado">Compartilhou aprendizado (+15 PC)</option>
+          <option value="15|Feedback construtivo">Feedback construtivo (+15 PC)</option>
+          <option value="20|Treinamento concluído">Treinamento concluído (+20 PC)</option>
+          <option value="25|100% reuniões sem atraso">100% reuniões sem atraso (+25 PC)</option>
+          <option value="50|Onboarding de colaborador">Onboarding de colaborador (+50 PC)</option>
+        </optgroup>
+        <optgroup label="🚀 Comercial">
+          <option value="30|Bateu meta do mês">Bateu meta do mês (+30 PC)</option>
+          <option value="60|Superou meta em +20%">Superou meta em +20% (+60 PC)</option>
+          <option value="40|Menor taxa de churn">Menor taxa de churn (+40 PC)</option>
+          <option value="30|Melhor taxa de fechamento">Melhor taxa de fechamento (+30 PC)</option>
+        </optgroup>
+        <optgroup label="⚡ Iniciativa">
+          <option value="50|Sugeriu melhoria aprovada">Sugeriu melhoria aprovada (+50 PC)</option>
+          <option value="20|Resolveu problema sem escalar">Resolveu sem escalar (+20 PC)</option>
+          <option value="25|Cobriu colega em ausência">Cobriu colega (+25 PC)</option>
+        </optgroup>
+        <option value="0|Outro">Outro (preencher manualmente)</option>
+      </select>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Pontos (PC)</label><input type="number" id="pc-pts" min="1" value="0"/></div>
+      <div class="fg"><label>Observação</label><input type="text" id="pc-obs" placeholder="Detalhe o reconhecimento"/></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('modal-pc')">Cancelar</button>
+      <button class="btn btn-a" onclick="savePC()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Time -->
+<div class="overlay" id="modal-team">
+  <div class="modal">
+    <h2>👥 Gerenciar Time</h2>
+    <div class="section-title">Closers</div>
+    <div id="tm-cl" style="margin-bottom:14px"></div>
+    <div class="fr" style="margin-bottom:18px">
+      <div class="fg" style="margin-bottom:0"><label>Nome</label><input type="text" id="new-cl" placeholder="Nome do closer"/></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-a btn-sm" onclick="addMember('closer')">+ Adicionar</button></div>
+    </div>
+    <div class="section-title">SDRs</div>
+    <div id="tm-sdr" style="margin-bottom:14px"></div>
+    <div class="fr">
+      <div class="fg" style="margin-bottom:0"><label>Nome</label><input type="text" id="new-sdr" placeholder="Nome do SDR"/></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-v btn-sm" onclick="addMember('sdr')">+ Adicionar</button></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('modal-team')">Fechar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// CONFIG & CONSTANTS
+// ============================================================
+const PASS = 'lider123';
+const KEY  = 'gamif_premium_v1';
+
+// ── JSONBin.io config ──────────────────────────────────────
+// 1. Crie conta grátis em https://jsonbin.io
+// 2. Crie um bin vazio com {} e copie o Bin ID
+// 3. Vá em Account > Master Key e copie a Master Key
+// 4. Cole os valores abaixo e faça o deploy no Vercel
+const JSONBIN_KEY = 'COLE_SUA_MASTER_KEY_AQUI';  // ex: $2a$10$abcd...
+const JSONBIN_BIN = 'COLE_SEU_BIN_ID_AQUI';       // ex: 6654a1b...
+// ──────────────────────────────────────────────────────────
+
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`;
+const USE_CLOUD = JSONBIN_KEY !== 'COLE_SUA_MASTER_KEY_AQUI' && JSONBIN_BIN !== 'COLE_SEU_BIN_ID_AQUI';
+
+const COLORS = ['#7c3aed','#059669','#2563eb','#db2777','#d97706','#0891b2','#dc2626','#65a30d','#ea580c','#0d9488'];
+const LEVELS = [
+  {n:1,name:'Recruta',    min:0,     color:'#94a3b8'},
+  {n:2,name:'Prospector', min:500,   color:'#6ee7b7'},
+  {n:3,name:'Closer',     min:1500,  color:'#93c5fd'},
+  {n:4,name:'Influenciador',min:3000,color:'#a78bfa'},
+  {n:5,name:'Referência', min:6000,  color:'#fdba74'},
+  {n:6,name:'Lenda',      min:10000, color:'#fcd34d'}
+];
+let isAdmin = false;
+
+// ============================================================
+// STATUS DOT
+// ============================================================
+function setStatus(mode, txt){
+  const dot=document.getElementById('status-dot');
+  const label=document.getElementById('status-txt');
+  dot.className='status-dot '+mode;
+  if(label)label.textContent=txt;
+}
+
+// ============================================================
+// DATA — async with JSONBin + localStorage fallback
+// ============================================================
+const DEFAULT_DATA = {
+  closers:[{id:'c1',name:'Jenniffer',color:COLORS[0]},{id:'c2',name:'Paula',color:COLORS[1]}],
+  sdrs:[],
+  closerEntries:[],sdrEntries:[],pcEvents:[]
+};
+
+async function load(){
+  if(USE_CLOUD){
+    try{
+      const r=await fetch(JSONBIN_URL+'/latest',{
+        headers:{'X-Master-Key':JSONBIN_KEY,'X-Bin-Meta':false}
+      });
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const json=await r.json();
+      // jsonbin returns {record:{...}} or just the data depending on X-Bin-Meta:false
+      const data=json.record||json;
+      if(data && data.closers){
+        localStorage.setItem(KEY,JSON.stringify(data)); // cache locally
+        setStatus('online','Nuvem ✓');
+        return data;
+      }
+    }catch(e){
+      console.warn('JSONBin load failed, using localStorage:',e);
+      setStatus('error','Offline');
+    }
+  }
+  // fallback: localStorage
+  try{const r=localStorage.getItem(KEY);if(r){setStatus('offline','Local');return JSON.parse(r);}}catch(e){}
+  setStatus('offline','Local');
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+async function persist(){
+  // always save to localStorage first
+  localStorage.setItem(KEY,JSON.stringify(D));
+  if(USE_CLOUD){
+    try{
+      const r=await fetch(JSONBIN_URL,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_KEY},
+        body:JSON.stringify(D)
+      });
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      setStatus('online','Nuvem ✓');
+    }catch(e){
+      console.warn('JSONBin persist failed:',e);
+      setStatus('error','Erro sync');
+      toast('⚠️ Salvo local. Sem conexão com nuvem.');
+    }
+  }
+}
+
+let D = JSON.parse(JSON.stringify(DEFAULT_DATA)); // will be replaced by init
+
+// ============================================================
+// UTILS
+// ============================================================
+function uid(){return '_'+Math.random().toString(36).substr(2,9)}
+function today(){return new Date().toISOString().split('T')[0]}
+function curMonth(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function fmtDate(d){if(!d)return'';const[y,m,dy]=d.split('-');return`${dy}/${m}/${y}`}
+function fmtMoney(v){return v?'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):'—'}
+function initials(n){return n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase()}
+function getLevel(pc){let l=LEVELS[0];for(const x of LEVELS){if(pc>=x.min)l=x;}return l}
+function getNext(pc){for(const x of LEVELS){if(pc<x.min)return x;}return null}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function n(id){return+document.getElementById(id).value||0}
+function av(person,size=34,fs=13){return`<div class="av" style="background:${person.color};width:${size}px;height:${size}px;font-size:${fs}px">${initials(person.name)}</div>`}
+function rankBadge(i){const cls=['rb1','rb2','rb3','rbn'][Math.min(i,3)];return`<span class="rb ${cls}">${i+1}</span>`}
+function monthLabel(ym){const[y,m]=ym.split('-');return['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][+m-1]+'/'+y}
+
+// ============================================================
+// AUTH
+// ============================================================
+function adminAction(){if(isAdmin){logout();}else{openModal('modal-password');setTimeout(()=>document.getElementById('pw').focus(),100);}}
+function checkPW(){
+  if(document.getElementById('pw').value===PASS){
+    isAdmin=true;closeModal('modal-password');document.getElementById('pw').value='';
+    document.getElementById('pw-err').style.display='none';
+    document.getElementById('admin-banner').style.display='flex';
+    document.getElementById('lider-btn').textContent='✅ Líder';
+    renderAll();toast('✅ Modo Líder ativo!');
+  }else{document.getElementById('pw-err').style.display='block';}
+}
+function logout(){isAdmin=false;document.getElementById('admin-banner').style.display='none';document.getElementById('lider-btn').textContent='🔐 Líder';renderAll();toast('Saiu do Modo Líder.');}
+
+// ============================================================
+// MODALS
+// ============================================================
+function openModal(id){
+  if(id==='modal-closer'){document.getElementById('c-date').value=today();fillSel('c-who',D.closers);}
+  else if(id==='modal-sdr'){document.getElementById('s-date').value=today();fillSel('s-who',D.sdrs);}
+  else if(id==='modal-pc'){
+    document.getElementById('pc-date').value=today();
+    const all=[...D.closers.map(c=>({...c,_label:c.name+' (Closer)'})),...D.sdrs.map(s=>({...s,_label:s.name+' (SDR)'}))];
+    fillSel('pc-who',all,'id','_label');
+  }
+  else if(id==='modal-team'){renderTeamModal();}
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function fillSel(id,arr,vk='id',lk='name'){document.getElementById(id).innerHTML=arr.map(x=>`<option value="${x[vk]}">${x[lk]}</option>`).join('')}
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open')}));
+
+// ============================================================
+// SAVE
+// ============================================================
+async function saveCloser(){
+  const e={id:uid(),date:document.getElementById('c-date').value,closerId:document.getElementById('c-who').value,
+    purificadores:n('c-purif'),assinaturas:n('c-assin'),refrigerados:n('c-refrig'),servicos:n('c-serv'),
+    falhas:n('c-falhas'),aval9:n('c-aval9'),pontuacao:n('c-pont'),
+    premBruta:n('c-bruta'),penDisc:n('c-pd'),penSat:n('c-ps'),premFinal:n('c-final')};
+  if(!e.date||!e.closerId){toast('Preencha data e closer!');return}
+  D.closerEntries.push(e);await persist();
+  ['c-purif','c-assin','c-refrig','c-serv','c-falhas','c-aval9','c-pont','c-bruta','c-pd','c-ps','c-final'].forEach(id=>document.getElementById(id).value='0');
+  closeModal('modal-closer');renderAll();toast('✅ Entrada salva!');
+}
+async function saveSDR(){
+  const e={id:uid(),date:document.getElementById('s-date').value,sdrId:document.getElementById('s-who').value,
+    leadsQual:n('s-leads'),testDrink:n('s-td'),servicosRefil:n('s-sr'),
+    falhas:n('s-falhas'),aval9:n('s-aval9'),pontuacaoBruta:n('s-pb'),pontuacaoTotal:n('s-pt'),
+    penDisc:n('s-pd'),penSat:n('s-ps'),premFinal:n('s-final')};
+  if(!e.date||!e.sdrId){toast('Preencha data e SDR!');return}
+  D.sdrEntries.push(e);await persist();
+  ['s-leads','s-td','s-sr','s-falhas','s-aval9','s-pb','s-pt','s-pd','s-ps','s-final'].forEach(id=>document.getElementById(id).value='0');
+  closeModal('modal-sdr');renderAll();toast('✅ Entrada salva!');
+}
+function autoPC(){
+  const v=document.getElementById('pc-beh').value;
+  if(v&&!v.startsWith('0|'))document.getElementById('pc-pts').value=v.split('|')[0];
+}
+async function savePC(){
+  const bv=document.getElementById('pc-beh').value;
+  const e={id:uid(),date:document.getElementById('pc-date').value,
+    collaboratorId:document.getElementById('pc-who').value,
+    behavior:bv?bv.split('|')[1]:'Outro',
+    points:n('pc-pts'),notes:document.getElementById('pc-obs').value};
+  if(!e.date||!e.collaboratorId||!e.points){toast('Preencha todos os campos!');return}
+  D.pcEvents.push(e);await persist();
+  document.getElementById('pc-beh').value='';document.getElementById('pc-pts').value='0';document.getElementById('pc-obs').value='';
+  closeModal('modal-pc');renderAll();toast('⭐ PC registrado!');
+}
+
+// ============================================================
+// TEAM
+// ============================================================
+async function addMember(type){
+  const inp=document.getElementById(type==='closer'?'new-cl':'new-sdr');
+  const name=inp.value.trim();if(!name){toast('Digite um nome!');return}
+  const arr=type==='closer'?D.closers:D.sdrs;
+  arr.push({id:(type==='closer'?'c':'s')+uid(),name,color:COLORS[arr.length%COLORS.length]});
+  inp.value='';await persist();renderTeamModal();renderAll();toast(`✅ ${name} adicionado!`);
+}
+async function removeMember(type,id){
+  if(!confirm('Remover este colaborador?'))return;
+  if(type==='closer')D.closers=D.closers.filter(c=>c.id!==id);
+  else D.sdrs=D.sdrs.filter(s=>s.id!==id);
+  await persist();renderTeamModal();renderAll();
+}
+function renderTeamModal(){
+  ['tm-cl','tm-sdr'].forEach((elId,ti)=>{
+    const arr=ti===0?D.closers:D.sdrs,type=ti===0?'closer':'sdr';
+    document.getElementById(elId).innerHTML=arr.map(p=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+        <div class="nc">${av(p,26,10)}<span style="font-size:13px">${p.name}</span></div>
+        ${isAdmin?`<button class="btn btn-danger btn-sm" onclick="removeMember('${type}','${p.id}')">✕</button>`:''}
+      </div>`).join('')||'<div style="color:var(--muted);font-size:13px;padding:8px 0">Nenhum cadastrado.</div>';
+  });
+}
+
+// ============================================================
+// DELETE
+// ============================================================
+async function delC(id){if(!confirm('Excluir?'))return;D.closerEntries=D.closerEntries.filter(e=>e.id!==id);await persist();renderAll();toast('Excluído.')}
+async function delS(id){if(!confirm('Excluir?'))return;D.sdrEntries=D.sdrEntries.filter(e=>e.id!==id);await persist();renderAll();toast('Excluído.')}
+async function delPC(id){if(!confirm('Excluir?'))return;D.pcEvents=D.pcEvents.filter(e=>e.id!==id);await persist();renderAll();toast('Excluído.')}
+
+// ============================================================
+// EXPORT
+// ============================================================
+function exportData(){
+  const blob=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`gamif-backup-${today()}.json`;a.click();
+  toast('📥 Backup exportado!');
+}
+
+// ============================================================
+// COMPUTE
+// ============================================================
+function closerTotals(month){
+  const entries=D.closerEntries.filter(e=>e.date.startsWith(month));
+  return D.closers.map(c=>{
+    const es=entries.filter(e=>e.closerId===c.id);
+    const s=k=>es.reduce((a,e)=>a+e[k],0);
+    return{...c,purificadores:s('purificadores'),assinaturas:s('assinaturas'),refrigerados:s('refrigerados'),
+      servicos:s('servicos'),falhas:s('falhas'),aval9:s('aval9'),pontuacao:s('pontuacao'),
+      premBruta:s('premBruta'),penDisc:s('penDisc'),penSat:s('penSat'),premFinal:s('premFinal'),cnt:es.length};
+  }).sort((a,b)=>b.pontuacao-a.pontuacao);
+}
+function sdrTotals(month){
+  const entries=D.sdrEntries.filter(e=>e.date.startsWith(month));
+  return D.sdrs.map(s=>{
+    const es=entries.filter(e=>e.sdrId===s.id);
+    const sm=k=>es.reduce((a,e)=>a+e[k],0);
+    return{...s,leadsQual:sm('leadsQual'),testDrink:sm('testDrink'),servicosRefil:sm('servicosRefil'),
+      falhas:sm('falhas'),aval9:sm('aval9'),pontuacaoBruta:sm('pontuacaoBruta'),pontuacaoTotal:sm('pontuacaoTotal'),
+      penDisc:sm('penDisc'),penSat:sm('penSat'),premFinal:sm('premFinal'),cnt:es.length};
+  }).sort((a,b)=>b.pontuacaoBruta-a.pontuacaoBruta);
+}
+function pcTotals(){
+  const all=[...D.closers.map(c=>({...c,type:'closer'})),...D.sdrs.map(s=>({...s,type:'sdr'}))];
+  return all.map(p=>{
+    const evts=D.pcEvents.filter(e=>e.collaboratorId===p.id);
+    const total=evts.reduce((a,e)=>a+e.points,0);
+    const lv=getLevel(total),nx=getNext(total);
+    const pct=nx?Math.min(100,((total-lv.min)/(nx.min-lv.min))*100):100;
+    return{...p,pcTotal:total,lv,nx,pct,evtCnt:evts.length};
+  }).sort((a,b)=>b.pcTotal-a.pcTotal);
+}
+
+// ============================================================
+// MONTHS
+// ============================================================
+function allMonths(){
+  const ms=[...D.closerEntries,...D.sdrEntries,...D.pcEvents].map(e=>e.date.substr(0,7));
+  const u=[...new Set(ms)].sort().reverse();
+  if(!u.includes(curMonth()))u.unshift(curMonth());
+  return u;
+}
+function fillMonths(selId){
+  const ms=allMonths(),sel=document.getElementById(selId),cur=sel.value||curMonth();
+  sel.innerHTML=ms.map(m=>`<option value="${m}"${m===cur?' selected':''}>${monthLabel(m)}</option>`).join('');
+}
+
+// ============================================================
+// PODIUM COMPONENT
+// ============================================================
+function buildPodium(list,scoreKey,premKey){
+  if(list.every(x=>x.cnt===0))return'';
+  const order=[list[1],list[0],list[2]].filter(Boolean); // 2nd, 1st, 3rd visual order
+  const podClass=['pod-2','pod-1','pod-3'];
+  const medals=['🥈','🥇','🥉'];
+  const html=order.map((p,vi)=>{
+    const realIdx=list.indexOf(p);
+    const cls=podClass[vi];
+    const medal=medals[vi];
+    const score=p?p[scoreKey]:0;
+    const prem=p?p[premKey]:0;
+    return`<div class="pod-slot ${cls}">
+      <div class="pod-avatar-wrap">
+        <div class="pod-avatar" style="background:${p.color}">${initials(p.name)}</div>
+        <div class="pod-ring"></div>
+        <div class="pod-medal">${medal}</div>
+      </div>
+      <div class="pod-name">${p.name.split(' ')[0]}</div>
+      <div class="pod-score">${score.toLocaleString('pt-BR')} pts</div>
+      <div class="pod-prem">${fmtMoney(prem)}</div>
+      <div class="pod-base"></div>
+    </div>`;
+  }).join('');
+  return`<div class="podium-wrap">${html}</div>`;
+}
+
+// ============================================================
+// RENDER DASHBOARD
+// ============================================================
+function renderDashboard(){
+  const month=curMonth();
+  const cl=closerTotals(month),sd=sdrTotals(month),pc=pcTotals();
+  const totalPrem=[...cl,...sd].reduce((a,x)=>a+x.premFinal,0);
+  const totalPC=D.pcEvents.reduce((a,e)=>a+e.points,0);
+
+  // Star of month — top PC this month
+  const monthPC=D.pcEvents.filter(e=>e.date.startsWith(month));
+  const starMap={};monthPC.forEach(e=>{starMap[e.collaboratorId]=(starMap[e.collaboratorId]||0)+e.points});
+  const starId=Object.keys(starMap).sort((a,b)=>starMap[b]-starMap[a])[0];
+  const allPeople=[...D.closers,...D.sdrs];
+  const star=allPeople.find(p=>p.id===starId);
+  document.getElementById('dash-star').innerHTML=star?`
+    <div class="highlight-card">
+      <div class="hc-icon">🌟</div>
+      <div>
+        <div class="hc-label">Destaque do Mês em Cultura</div>
+        <div class="hc-name">${star.name}</div>
+        <div class="hc-sub">+${starMap[starId]} PC conquistados em ${monthLabel(month)}</div>
+      </div>
+    </div>`:'';
+
+  // Stat cards
+  document.getElementById('dash-cards').innerHTML=`
+    <div class="stat-card sc-a"><div class="sc-glow"></div><div class="sc-icon">💰</div><div class="sc-label">Premiação Total</div><div class="sc-value">${fmtMoney(totalPrem)}</div><div class="sc-sub">closers + SDRs — ${monthLabel(month)}</div></div>
+    <div class="stat-card sc-v"><div class="sc-glow"></div><div class="sc-icon">⭐</div><div class="sc-label">PC Distribuídos</div><div class="sc-value">${totalPC.toLocaleString('pt-BR')}</div><div class="sc-sub">pontos de cultura totais</div></div>
+    <div class="stat-card sc-b"><div class="sc-glow"></div><div class="sc-icon">🎯</div><div class="sc-label">Closers</div><div class="sc-value">${D.closers.length}</div><div class="sc-sub">no time comercial</div></div>
+    <div class="stat-card sc-g"><div class="sc-glow"></div><div class="sc-icon">📞</div><div class="sc-label">SDRs</div><div class="sc-value">${D.sdrs.length}</div><div class="sc-sub">no time de prospecção</div></div>
+    <div class="stat-card sc-v"><div class="sc-glow"></div><div class="sc-icon">📊</div><div class="sc-label">Lançamentos</div><div class="sc-value">${D.closerEntries.length+D.sdrEntries.length}</div><div class="sc-sub">registros históricos</div></div>`;
+
+  // Mini lists
+  const miniList=(list,scoreKey,premKey,empty)=>{
+    if(list.every(x=>x.cnt===0))return`<div class="empty"><div class="e-ico">📋</div><p>${empty}</p></div>`;
+    return`<table><tbody>${list.slice(0,3).map((x,i)=>`<tr>
+      <td width="30">${rankBadge(i)}</td>
+      <td><div class="nc">${av(x)}${x.name}</div></td>
+      <td class="val-big">${x[scoreKey].toLocaleString('pt-BR')} pts</td>
+      <td class="val-money">${fmtMoney(x[premKey])}</td>
+    </tr>`).join('')}</tbody></table>`;
+  };
+  document.getElementById('dash-closers').innerHTML=miniList(cl,'pontuacao','premFinal','Sem lançamentos este mês');
+  document.getElementById('dash-sdrs').innerHTML=miniList(sd,'pontuacaoBruta','premFinal','Sem lançamentos este mês');
+
+  // PC mini
+  document.getElementById('dash-pc').innerHTML=pc.every(p=>p.pcTotal===0)
+    ?`<div class="empty"><div class="e-ico">⭐</div><p>Nenhum PC distribuído ainda</p></div>`
+    :`<table><tbody>${pc.slice(0,5).map((p,i)=>`<tr>
+      <td width="30">${rankBadge(i)}</td>
+      <td><div class="nc">${av(p)}${p.name}</div></td>
+      <td><span class="chip ${p.type==='closer'?'chip-b':'chip-g'}">${p.type==='closer'?'Closer':'SDR'}</span></td>
+      <td><span class="lv-chip" style="background:${p.lv.color}22;color:${p.lv.color}">${p.lv.name}</span></td>
+      <td class="val-big" style="color:var(--gold-l)">${p.pcTotal.toLocaleString('pt-BR')} PC</td>
+      <td><div class="prog-wrap" style="min-width:70px"><div class="prog-bar" style="width:${p.pct}%"></div></div></td>
+    </tr>`).join('')}</tbody></table>`;
+
+  // Feed
+  const recent=[
+    ...D.closerEntries.map(e=>{const c=D.closers.find(x=>x.id===e.closerId);return{date:e.date,text:`${c?.name||'?'} — ${e.pontuacao} pts | ${fmtMoney(e.premFinal)}`,type:'closer',p:c}}),
+    ...D.sdrEntries.map(e=>{const s=D.sdrs.find(x=>x.id===e.sdrId);return{date:e.date,text:`${s?.name||'?'} — ${e.pontuacaoBruta} pts | ${fmtMoney(e.premFinal)}`,type:'sdr',p:s}}),
+    ...D.pcEvents.map(e=>{const p=allPeople.find(x=>x.id===e.collaboratorId);return{date:e.date,text:`${p?.name||'?'} — ${e.behavior} (+${e.points} PC)`,type:'pc',p}})
+  ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  document.getElementById('dash-feed').innerHTML=!recent.length
+    ?`<div class="empty"><div class="e-ico">📅</div><p>Nenhum lançamento ainda</p></div>`
+    :`<table><tbody>${recent.map(r=>`<tr>
+      <td width="95" style="color:var(--muted2);font-size:12px">${fmtDate(r.date)}</td>
+      <td width="70"><span class="chip ${r.type==='closer'?'chip-b':r.type==='sdr'?'chip-g':'chip-a'}">${r.type==='closer'?'Closer':r.type==='sdr'?'SDR':'⭐ PC'}</span></td>
+      <td>${r.p?av({...r.p},24,9):''}  </td>
+      <td style="font-size:13px">${r.text}</td>
+    </tr>`).join('')}</tbody></table>`;
+}
+
+// ============================================================
+// RENDER CLOSERS
+// ============================================================
+function renderClosers(){
+  const month=document.getElementById('closer-month').value||curMonth();
+  const cl=closerTotals(month);
+  const hasData=cl.some(c=>c.cnt>0);
+
+  document.getElementById('closers-podium').innerHTML=hasData?buildPodium(cl,'pontuacao','premFinal'):'';
+
+  const restIdx=hasData?3:0;
+  const rest=hasData?cl.slice(3):cl;
+  document.getElementById('closers-table').innerHTML=!hasData
+    ?`<div class="empty"><div class="e-ico">📋</div><p>Sem lançamentos neste mês. Use "+ Closer" para adicionar.</p></div>`
+    :rest.length===0?'':`<div style="overflow-x:auto;margin-top:8px"><table>
+      <thead><tr><th>#</th><th>Nome</th><th>Purif.</th><th>Assin.</th><th>Refrig.</th><th>Serv.</th><th>Falhas</th><th>Aval&lt;9</th><th>Pontuação</th><th>Prem.Bruta</th><th>Pen.Disc.</th><th>Pen.Sat.</th><th>Prem.Final</th></tr></thead>
+      <tbody>${rest.map((c,i)=>`<tr>
+        <td>${rankBadge(i+restIdx)}</td>
+        <td><div class="nc">${av(c)}${c.name}</div></td>
+        <td>${c.purificadores}</td><td>${c.assinaturas}</td><td>${c.refrigerados}</td><td>${c.servicos}</td>
+        <td>${c.falhas>0?`<span class="val-pen">${c.falhas}</span>`:c.falhas}</td>
+        <td>${c.aval9>0?`<span class="val-pen">${c.aval9}</span>`:c.aval9}</td>
+        <td class="val-big">${c.pontuacao.toLocaleString('pt-BR')}</td>
+        <td>${fmtMoney(c.premBruta)}</td>
+        <td>${c.penDisc>0?`<span class="val-pen">-${fmtMoney(c.penDisc)}</span>`:'—'}</td>
+        <td>${c.penSat>0?`<span class="val-pen">-${fmtMoney(c.penSat)}</span>`:'—'}</td>
+        <td class="val-money">${fmtMoney(c.premFinal)}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+
+  const hist=D.closerEntries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('closers-hist').innerHTML=!hist.length
+    ?`<div class="empty"><div class="e-ico">📋</div><p>Sem histórico.</p></div>`
+    :`<div style="overflow-x:auto"><table>
+      <thead><tr><th>Data</th><th>Closer</th><th>Purif.</th><th>Assin.</th><th>Refrig.</th><th>Serv.</th><th>Falhas</th><th>Pontuação</th><th>Prem.Final</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>${hist.map(e=>{const c=D.closers.find(x=>x.id===e.closerId)||{name:'?',color:'#666'};return`<tr>
+        <td style="color:var(--muted2);font-size:12px">${fmtDate(e.date)}</td>
+        <td><div class="nc">${av(c,26,10)}${c.name}</div></td>
+        <td>${e.purificadores}</td><td>${e.assinaturas}</td><td>${e.refrigerados}</td><td>${e.servicos}</td><td>${e.falhas}</td>
+        <td class="val-big">${e.pontuacao}</td><td class="val-money">${fmtMoney(e.premFinal)}</td>
+        ${isAdmin?`<td><button class="btn btn-danger btn-sm" onclick="delC('${e.id}')">✕</button></td>`:''}
+      </tr>`}).join('')}</tbody></table></div>`;
+}
+
+// ============================================================
+// RENDER SDRS
+// ============================================================
+function renderSDRs(){
+  const month=document.getElementById('sdr-month').value||curMonth();
+  const sd=sdrTotals(month);
+  const hasData=sd.some(s=>s.cnt>0);
+
+  document.getElementById('sdrs-podium').innerHTML=hasData?buildPodium(sd,'pontuacaoBruta','premFinal'):'';
+
+  const rest=hasData?sd.slice(3):sd;
+  document.getElementById('sdrs-table').innerHTML=!hasData
+    ?`<div class="empty"><div class="e-ico">📋</div><p>Sem lançamentos neste mês. Use "+ SDR" para adicionar.</p></div>`
+    :rest.length===0?'':`<div style="overflow-x:auto;margin-top:8px"><table>
+      <thead><tr><th>#</th><th>Nome</th><th>Leads</th><th>Test Drink</th><th>Serv./Refil</th><th>Falhas</th><th>Aval&lt;9</th><th>Pont.Bruta</th><th>Pont.Total</th><th>Pen.Disc.</th><th>Pen.Sat.</th><th>Prem.Final</th></tr></thead>
+      <tbody>${rest.map((s,i)=>`<tr>
+        <td>${rankBadge(i+3)}</td>
+        <td><div class="nc">${av(s)}${s.name}</div></td>
+        <td>${s.leadsQual}</td><td>${s.testDrink}</td><td>${s.servicosRefil}</td>
+        <td>${s.falhas>0?`<span class="val-pen">${s.falhas}</span>`:s.falhas}</td>
+        <td>${s.aval9>0?`<span class="val-pen">${s.aval9}</span>`:s.aval9}</td>
+        <td class="val-big">${s.pontuacaoBruta.toLocaleString('pt-BR')}</td>
+        <td>${s.pontuacaoTotal.toLocaleString('pt-BR')}</td>
+        <td>${s.penDisc>0?`<span class="val-pen">-${fmtMoney(s.penDisc)}</span>`:'—'}</td>
+        <td>${s.penSat>0?`<span class="val-pen">-${fmtMoney(s.penSat)}</span>`:'—'}</td>
+        <td class="val-money">${fmtMoney(s.premFinal)}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+
+  const hist=D.sdrEntries.filter(e=>e.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('sdrs-hist').innerHTML=!hist.length
+    ?`<div class="empty"><div class="e-ico">📋</div><p>Sem histórico.</p></div>`
+    :`<div style="overflow-x:auto"><table>
+      <thead><tr><th>Data</th><th>SDR</th><th>Leads</th><th>Test Drink</th><th>Serv./Refil</th><th>Falhas</th><th>Pont.Bruta</th><th>Prem.Final</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>${hist.map(e=>{const s=D.sdrs.find(x=>x.id===e.sdrId)||{name:'?',color:'#666'};return`<tr>
+        <td style="color:var(--muted2);font-size:12px">${fmtDate(e.date)}</td>
+        <td><div class="nc">${av(s,26,10)}${s.name}</div></td>
+        <td>${e.leadsQual}</td><td>${e.testDrink}</td><td>${e.servicosRefil}</td><td>${e.falhas}</td>
+        <td class="val-big">${e.pontuacaoBruta}</td><td class="val-money">${fmtMoney(e.premFinal)}</td>
+        ${isAdmin?`<td><button class="btn btn-danger btn-sm" onclick="delS('${e.id}')">✕</button></td>`:''}
+      </tr>`}).join('')}</tbody></table></div>`;
+}
+
+// ============================================================
+// RENDER CULTURA
+// ============================================================
+function renderCultura(){
+  const pc=pcTotals();
+  document.getElementById('pc-rank').innerHTML=pc.every(p=>p.pcTotal===0)
+    ?`<div class="empty"><div class="e-ico">⭐</div><p>Nenhum PC distribuído ainda.</p></div>`
+    :`<div style="overflow-x:auto"><table>
+      <thead><tr><th>#</th><th>Colaborador</th><th>Função</th><th>Nível</th><th>PC Total</th><th>Progresso</th><th>Próximo nível</th></tr></thead>
+      <tbody>${pc.map((p,i)=>`<tr>
+        <td>${rankBadge(i)}</td>
+        <td><div class="nc">${av(p)}${p.name}</div></td>
+        <td><span class="chip ${p.type==='closer'?'chip-b':'chip-g'}">${p.type==='closer'?'Closer':'SDR'}</span></td>
+        <td><span class="lv-chip" style="background:${p.lv.color}22;color:${p.lv.color}">${p.lv.name}</span></td>
+        <td class="val-big" style="color:var(--gold-l)">${p.pcTotal.toLocaleString('pt-BR')}</td>
+        <td><div style="display:flex;align-items:center;gap:8px"><div class="prog-wrap" style="min-width:90px"><div class="prog-bar" style="width:${p.pct}%"></div></div><span style="font-size:11px;color:var(--muted)">${Math.round(p.pct)}%</span></div></td>
+        <td style="font-size:12px;color:var(--muted)">${p.nx?`${p.nx.name} — faltam ${(p.nx.min-p.pcTotal).toLocaleString('pt-BR')} PC`:'🏆 Nível máximo!'}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+
+  const allPeople=[...D.closers,...D.sdrs];
+  const hist=D.pcEvents.sort((a,b)=>b.date.localeCompare(a.date));
+  document.getElementById('pc-hist').innerHTML=!hist.length
+    ?`<div class="empty"><div class="e-ico">⭐</div><p>Nenhum PC registrado ainda.</p></div>`
+    :`<table>
+      <thead><tr><th>Data</th><th>Colaborador</th><th>Comportamento</th><th>PC</th><th>Obs.</th>${isAdmin?'<th></th>':''}</tr></thead>
+      <tbody>${hist.map(e=>{const p=allPeople.find(x=>x.id===e.collaboratorId)||{name:'?',color:'#666'};return`<tr>
+        <td style="color:var(--muted2);font-size:12px">${fmtDate(e.date)}</td>
+        <td><div class="nc">${av(p,26,10)}${p.name}</div></td>
+        <td>${e.behavior}</td>
+        <td class="val-big" style="color:var(--gold-l)">+${e.points}</td>
+        <td style="color:var(--muted);font-size:12px">${e.notes||'—'}</td>
+        ${isAdmin?`<td><button class="btn btn-danger btn-sm" onclick="delPC('${e.id}')">✕</button></td>`:''}
+      </tr>`}).join('')}</tbody></table>`;
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(name){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn:not(.lider-btn)').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  ['dashboard','closers','sdrs','cultura'].indexOf(name);
+  document.querySelectorAll('.nav-btn:not(.lider-btn)')[['dashboard','closers','sdrs','cultura'].indexOf(name)].classList.add('active');
+  if(name==='closers')renderClosers();
+  else if(name==='sdrs')renderSDRs();
+  else if(name==='cultura')renderCultura();
+  else renderDashboard();
+}
+function renderAll(){
+  fillMonths('closer-month');fillMonths('sdr-month');
+  renderDashboard();
+  if(document.getElementById('tab-closers').classList.contains('active'))renderClosers();
+  if(document.getElementById('tab-sdrs').classList.contains('active'))renderSDRs();
+  if(document.getElementById('tab-cultura').classList.contains('active'))renderCultura();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+(async function init(){
+  const now=new Date();
+  const days=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  document.getElementById('header-date').textContent=`${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+  // load data (async — shows spinner while loading)
+  D = await load();
+
+  // hide loading overlay
+  const overlay=document.getElementById('loading-overlay');
+  overlay.classList.add('hidden');
+  setTimeout(()=>overlay.style.display='none',500);
+
+  fillMonths('closer-month');fillMonths('sdr-month');
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
